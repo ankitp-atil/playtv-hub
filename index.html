@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PlayTV Hub — free browser games, live TV channels, movies and music. Minimal, clean and 100% free.">
+  <title>PlayTV Hub — Free Games, Live TV, Movies &amp; Music</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PlayTV Hub home"><span class="brand-mark">🎮</span><span>PlayTV<b>Hub</b></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#games" data-nav="Browser Games">Games</a><a href="#games" data-nav="Live TV">Live TV</a><a href="#games" data-nav="Movies &amp; Music">Movies &amp; Music</a>
+    </nav>
+    <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle light and dark theme">☀️ Theme</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">100% free · No downloads · No paid subscriptions</p>
+      <h1>Play games. Watch TV.<br><span class="grad">All free, in one place.</span></h1>
+      <p class="lede">Browser games you can play instantly, live TV channels, and free movies &amp; music — no install, no cost. Just open and enjoy.</p>
+      <div class="hero-search">
+        <label class="sr-only" for="heroSearch">Search</label>
+        <input id="heroSearch" type="search" placeholder='Search… try "racing", "movies", "live tv", "music"' autocomplete="off">
+        <button id="surpriseBtn" class="btn primary" type="button">🎲 Surprise me</button>
+      </div>
+      <div class="stats" id="stats" aria-label="Catalogue statistics"></div>
+      <div class="quick-links" aria-label="Popular categories">
+        <a href="#games" data-quick="Browser Games">🎮 Browser games</a>
+        <a href="#games" data-quick="Live TV">📺 Live TV</a>
+        <a href="#games" data-quick="Movies &amp; Music">📼 Movies &amp; music</a>
+      </div>
+    </section>
+
+    <section id="games" class="section">
+      <div class="section-head">
+        <div><h2>Browse</h2><p id="resultCount" class="muted">Loading…</p></div>
+        <label class="sort">Sort
+          <select id="sortSel">
+            <option value="featured">Featured</option><option value="az">Name A–Z</option><option value="free">100% free first</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="categoryBar" class="pills" role="tablist" aria-label="Filter by category"></div>
+
+      <div class="filters">
+        <button class="chip active" data-type="all" type="button">All</button>
+        <button class="chip" data-type="100% Free" type="button">🆓 Truly 100% free</button>
+        <button class="chip" id="favToggle" type="button" aria-pressed="false">⭐ Favourites only</button>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty hidden">
+        <div class="empty-icon">🔍</div><h3>Nothing matched that search</h3>
+        <p>Try a shorter word — “games”, “tv”, “music” — or clear the filters.</p>
+        <button id="clearBtn" class="btn primary" type="button">Clear search &amp; filters</button>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <article class="panel">
+        <h2>🚀 Quick picks</h2>
+        <ul class="kits">
+          <li><b>For gamers:</b> Poki / CrazyGames for quick fun → RetroGames.cc for NES &amp; SNES classics</li>
+          <li><b>For TV lovers:</b> Pluto TV for live channels → Tubi for free movies &amp; shows</li>
+          <li><b>For music:</b> SoundCloud for indie music → Internet Archive for classic concerts &amp; radio</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>🛡️ Good to know</h2>
+        <ul>
+          <li>Every link goes to the <b>official site</b> — this page hosts nothing.</li>
+          <li>Free TV / movie services are ad-supported instead of paid.</li>
+          <li>Kanopy &amp; Hoopla are free with a <b>library card</b>.</li>
+          <li>Spotify Free has ads — it is labelled “Free tier”, not 100% free.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>🎮 PlayTV Hub</b> — a curated bookmark page for free games, live TV, movies and music. Every button links to the tool’s official site.</p>
+    <p class="muted">Made with a minimal, clean design. Works offline as a page — the games &amp; channels themselves need internet.</p>
+  </footer>
+
+  <dialog id="detailModal" aria-labelledby="modalTitle">
+    <button id="modalClose" class="modal-x" type="button" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
